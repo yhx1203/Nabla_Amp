@@ -1,0 +1,53 @@
+# Single-GPU server starting point. Adjust learner.num_envs to available VRAM.
+techniques = ["pods_targets", "cotangent_clip", "critic_pre_state", "actor_ema"]
+
+[task]
+family = "nabla_amp"
+physics = "engine"
+assets = "src/assets"
+pushes = true
+assistance_n = 200.0
+warmup_updates = 0
+amp_batch_size = 24576
+amp_discriminator_steps = 20
+amp_replay_buffer_size = 100000
+amp_replay_insert_size = 8192
+
+[learner]
+num_envs = 4096
+aux = ["nabla_amp"]
+
+[learner.window]
+horizon = 32
+max_episode_steps = 1000
+act_noise = 0.05
+group_stats = true
+restart_value = false
+remat = true
+
+[learner.actor]
+hidden = [512, 256, 128]
+input_norm = true
+input_ema = 0.01
+activation = "elu"
+
+[learner.targets]
+steps = 8
+batch = 4096
+step_rms = 0.03
+
+[learner.critic]
+hidden = [512, 256, 128]
+epochs = 4
+minibatches = 4
+value_bound = true
+
+[learner.schedule]
+warmup_steps = 100
+decay_steps = 30000
+
+[run]
+seed = 42
+updates = 30000
+ckpt_every = 250
+log_every = 10

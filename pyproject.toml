@@ -1,0 +1,15 @@
+[project]
+name = "nabla_amp"
+version = "0.1.0"
+description = "NablaPO training and MuJoCo Sim2Sim for Unitree G1"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "nablapo[cuda,jax]==0.1.1",
+    "nablaengine[jax]==1.1.0",
+    "mujoco==3.17.0",
+    "glfw>=2.7",
+    "numpy>=2.2",
+]
+
+[tool.uv]
+package = false

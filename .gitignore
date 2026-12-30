@@ -1,7 +1,18 @@
+# Python environments, builds and local caches
+/.venv
+/.venv-nabla
+/build/
+/dist/
 *.egg-info/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .idea/
+
+# Training runs, exported bundles and simulation output
+/logs/
 outputs/
 wandb/
 MUJOCO_LOG.TXT
